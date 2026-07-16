@@ -24,7 +24,17 @@ def main() -> None:
     from app.services.bootstrap_db import seed_database
 
     counts = seed_database()
-    print(f"Seeded database with {counts['smes']} SMEs and {counts['transactions']} transactions.")
+    print(
+        f"Seeded database with {counts['smes']} SMEs and "
+        f"{counts['transactions']} transactions."
+    )
+    demos = counts.get("demo_users") or {}
+    if demos:
+        print(
+            "Demo logins ready — "
+            f"SME: {demos.get('sme')} / Lender: {demos.get('lender')} "
+            f"(password: {counts.get('demo_password')})"
+        )
 
 
 if __name__ == "__main__":

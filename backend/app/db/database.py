@@ -1,4 +1,4 @@
-"""SQLite persistence for SME profiles, transactions, and scores."""
+"""SQLite persistence for users, SMEs, transactions, and sessions."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from sqlalchemy import (
     Column,
     DateTime,
     Float,
+    ForeignKey,
     Integer,
     String,
     create_engine,
@@ -20,6 +21,28 @@ DB_PATH = ROOT / "data" / "credit_risk.db"
 engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    email = Column(String, unique=True, nullable=False, index=True)
+    password_hash = Column(String, nullable=False)
+    full_name = Column(String, nullable=False)
+    role = Column(String, nullable=False)  # sme | lender
+    sme_id = Column(String, ForeignKey("smes.sme_id"), nullable=True, index=True)
+    institution_name = Column(String, nullable=True)
+    created_at = Column(DateTime)
+
+
+class SessionToken(Base):
+    __tablename__ = "session_tokens"
+
+    token = Column(String, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    created_at = Column(DateTime)
+    last_activity = Column(DateTime)
 
 
 class SME(Base):
@@ -43,6 +66,7 @@ class SME(Base):
     late_payment_rate = Column(Float)
     txn_default_rate = Column(Float)
     unique_counterparties = Column(Integer)
+    predicted_loan_amount = Column(Float)
 
 
 class Transaction(Base):

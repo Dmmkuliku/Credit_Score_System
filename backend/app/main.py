@@ -20,9 +20,10 @@ app = FastAPI(
     title="SME Value Chain Credit Risk API",
     description=(
         "Machine learning-based credit risk assessment for Tanzanian SME "
-        "value chain financing."
+        "value chain financing, with SME/lender authentication, CSV statements, "
+        "transaction upload, and loan eligibility prediction."
     ),
-    version="1.0.0",
+    version="1.1.0",
 )
 
 app.add_middleware(
