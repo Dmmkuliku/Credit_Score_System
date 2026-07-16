@@ -354,7 +354,10 @@ function renderSmeDashboard() {
 
         <div class="panel">
           <h3>Upload transactions (CSV)</h3>
-          <p class="sub">Columns accepted: date/order_date, amount/invoice_amount_tzs, optional delay & channel.</p>
+          <p class="sub">
+            Columns accepted: date/order_date, amount/invoice_amount_tzs, optional delay & channel.
+            <a href="/sample_transactions.csv" download>Download sample CSV</a>
+          </p>
           <form id="uploadForm" class="upload-form">
             <input id="csvFile" type="file" accept=".csv,text/csv" required />
             <button class="btn btn-primary" type="submit">Upload & score</button>
